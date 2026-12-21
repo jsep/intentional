@@ -77,6 +77,7 @@ import {
   MessageSquareDashedIcon,
   LinkIcon,
   MessageSquareIcon,
+  NotebookPenIcon,
   PaletteIcon,
   RotateCcwIcon,
   SettingsIcon,
@@ -2120,6 +2121,17 @@ function OpenCommandPaletteDialog(props: {
       },
     });
   }
+
+  actionItems.push({
+    kind: "action",
+    value: "action:daily-log",
+    searchTerms: ["daily log", "log", "journal", "bullet", "tasks", "today", "water", "planner"],
+    title: gt`Open daily log`,
+    icon: <NotebookPenIcon className={ITEM_ICON_CLASS} />,
+    run: async () => {
+      await navigate({ to: "/log" });
+    },
+  });
 
   actionItems.push({
     kind: "action",

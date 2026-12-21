@@ -96,6 +96,10 @@
       "types": "./src/toolsSettings.ts",
       "default": "./src/toolsSettings.ts"
     },
+    "./journal": {
+      "types": "./src/journal.ts",
+      "default": "./src/journal.ts"
+    },
     "./workflows": {
       "types": "./src/workflows.ts",
       "default": "./src/workflows.ts"
@@ -415,6 +419,10 @@
     "./state/presentation": {
       "types": "./src/state/presentation.ts",
       "default": "./src/state/presentation.ts"
+    },
+    "./state/journal": {
+      "types": "./src/state/journal.ts",
+      "default": "./src/state/journal.ts"
     },
     "./state/device": {
       "types": "./src/state/device.ts",

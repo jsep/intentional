@@ -159,6 +159,8 @@ import * as NativeChildWorkQuery from "./orchestration-v2/NativeChildWorkQuery.t
 import * as ServerConfig from "./config.ts";
 import * as EnvironmentTheme from "./environmentTheme.ts";
 import * as HomeWidgets from "./homeWidgets.ts";
+import * as LifeItems from "./life/LifeItemService.ts";
+import * as Journal from "./journal/JournalService.ts";
 import * as Keybindings from "./keybindings.ts";
 import * as ExternalLauncher from "./process/externalLauncher.ts";
 import * as ThreadManagementService from "./orchestration-v2/ThreadManagementService.ts";
@@ -3388,6 +3390,8 @@ const layerWsRpc = (
         const providerSessionManager = yield* ProviderSessionManager.ProviderSessionManagerV2;
         const scheduledTasks = yield* ScheduledTasks.ScheduledTaskService;
         const homeWidgets = yield* HomeWidgets.HomeWidgetService;
+        const lifeItems = yield* LifeItems.LifeItemService;
+        const journal = yield* Journal.JournalService;
         const workflows = yield* Workflows.Workflows;
         const workflowDefinitions = yield* WorkflowRuntime.WorkflowDefinitions;
         // The service's messages are built from its own attributes, so they are safe to send.
@@ -3990,6 +3994,32 @@ const layerWsRpc = (
             Effect.annotateCurrentSpan({ "home_widget.id": input.id }).pipe(
               Effect.andThen(homeWidgets.delete(input.id)),
             ),
+          [WS_METHODS.lifeItemsSubscribe]: (_input) => lifeItems.subscribeList(),
+          [WS_METHODS.lifeItemsCreate]: (input) => lifeItems.create(input),
+          [WS_METHODS.lifeItemsUpdate]: (input) =>
+            Effect.annotateCurrentSpan({ "life_item.id": input.id }).pipe(
+              Effect.andThen(lifeItems.update(input)),
+            ),
+          [WS_METHODS.lifeItemsAct]: (input) =>
+            Effect.annotateCurrentSpan({ "life_item.id": input.id }).pipe(
+              Effect.andThen(lifeItems.act(input)),
+            ),
+          [WS_METHODS.lifeItemsDelete]: (input) =>
+            Effect.annotateCurrentSpan({ "life_item.id": input.id }).pipe(
+              Effect.andThen(lifeItems.delete(input.id)),
+            ),
+          [WS_METHODS.journalSubscribeDay]: (input) => journal.subscribeDay(input.day),
+          [WS_METHODS.journalCreate]: (input) => journal.create(input),
+          [WS_METHODS.journalUpdate]: (input) =>
+            Effect.annotateCurrentSpan({ "journal_entry.id": input.id }).pipe(
+              Effect.andThen(journal.update(input)),
+            ),
+          [WS_METHODS.journalDelete]: (input) =>
+            Effect.annotateCurrentSpan({ "journal_entry.id": input.id }).pipe(
+              Effect.andThen(journal.delete(input.id)),
+            ),
+          [WS_METHODS.journalReorder]: (input) => journal.reorder(input),
+          [WS_METHODS.journalAdjustWater]: (input) => journal.adjustWater(input),
           [WS_METHODS.scheduledTasksDelete]: (input) =>
             Effect.annotateCurrentSpan({ "scheduled_task.id": input.id }).pipe(
               Effect.andThen(scheduledTasks.delete(input)),

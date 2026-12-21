@@ -29,6 +29,8 @@ allowBuilds:
   "react-native-enriched-markdown@file:apps/mobile/deps/react-native-enriched-markdown-1.2.0-t3.21-cc403e25.tgz": true
   protobufjs: false
   sharp: true
+  # Temporal's workflow bundler; ships per-platform prebuilds via optional deps.
+  "@swc/core": false
   utf-8-validate: false
   workerd: false
 

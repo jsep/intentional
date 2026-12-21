@@ -29,6 +29,8 @@ import * as HomeWidgets from "../homeWidgets.ts";
 import * as GitManager from "../git/GitManager.ts";
 import * as GitWorkflowService from "../git/GitWorkflowService.ts";
 import * as IssueService from "../issue/IssueService.ts";
+import * as Journal from "../journal/JournalService.ts";
+import * as LifeItems from "../life/LifeItemService.ts";
 import * as IssueTrackerConnections from "../issue/IssueTrackerConnections.ts";
 import * as IssueTrackerRegistry from "../issue/IssueTrackerRegistry.ts";
 import * as McpHttpServer from "../mcp/McpHttpServer.ts";
@@ -203,6 +205,8 @@ const layerIdentityAndStores = Layer.mergeAll(
   DocumentText.layer,
   EnvironmentThemeService.layer,
   HomeWidgets.layer,
+  LifeItems.layer,
+  Journal.layer,
   HostResources.layer,
   ProjectStore.layer,
   ProjectionStoreV2.layer,

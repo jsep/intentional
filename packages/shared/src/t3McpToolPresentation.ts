@@ -458,6 +458,13 @@ const T3_MCP_TOOL_DEFINITIONS = {
     ["Delete", "Deleting", "Deleted", "a Home Screen widget"],
     "widget-delete",
   ),
+  t3_life_list: tool(["List", "Listing", "Listed", "life items"], "schedule-list"),
+  t3_life_set: tool(["Set", "Setting", "Set", "a life item"], "schedule-update"),
+  t3_life_act: tool(["Update", "Updating", "Updated", "a life item"], "schedule-update"),
+  t3_life_delete: tool(["Delete", "Deleting", "Deleted", "a life item"], "schedule-delete"),
+  t3_log_read: tool(["Read", "Reading", "Read", "the Daily Log"], "schedule-list"),
+  t3_log_set: tool(["Update", "Updating", "Updated", "the Daily Log"], "schedule-update"),
+  t3_log_delete: tool(["Delete", "Deleting", "Deleted", "a log entry"], "schedule-delete"),
   t3_mcp_servers_read: tool(["List", "Listing", "Listed", "MCP servers"], "mcp-server-list"),
   t3_mcp_server_update: tool(
     ["Set up", "Setting up", "Set up", "an MCP server"],

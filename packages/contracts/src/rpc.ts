@@ -502,6 +502,29 @@ import {
   HomeWidgetListResult,
 } from "./homeWidget.ts";
 import {
+  LifeItem,
+  LifeItemActInput,
+  LifeItemCreateInput,
+  LifeItemDeleteInput,
+  LifeItemDeleteResult,
+  LifeItemError,
+  LifeItemListInput,
+  LifeItemListResult,
+  LifeItemUpdateInput,
+} from "./lifeItem.ts";
+import {
+  JournalDayInput,
+  JournalDayView,
+  JournalEntry,
+  JournalEntryCreateInput,
+  JournalEntryDeleteInput,
+  JournalEntryDeleteResult,
+  JournalEntryUpdateInput,
+  JournalError,
+  JournalReorderInput,
+  JournalWaterInput,
+} from "./journal.ts";
+import {
   SecretRequestAnswerInput,
   SecretRequestError,
   SecretStorePastedInput,
@@ -718,6 +741,17 @@ export const WS_METHODS = {
   homeWidgetsSubscribe: "homeWidgets.subscribe",
   homeWidgetsDelete: "homeWidgets.delete",
   homeWidgetsApplyEdits: "homeWidgets.applyEdits",
+  lifeItemsSubscribe: "lifeItems.subscribe",
+  lifeItemsCreate: "lifeItems.create",
+  lifeItemsUpdate: "lifeItems.update",
+  lifeItemsAct: "lifeItems.act",
+  lifeItemsDelete: "lifeItems.delete",
+  journalSubscribeDay: "journal.subscribeDay",
+  journalCreate: "journal.create",
+  journalUpdate: "journal.update",
+  journalDelete: "journal.delete",
+  journalReorder: "journal.reorder",
+  journalAdjustWater: "journal.adjustWater",
   scheduledTasksUpsert: "scheduledTasks.upsert",
   scheduledTasksSetEnabled: "scheduledTasks.setEnabled",
   scheduledTasksDelete: "scheduledTasks.delete",
@@ -2717,6 +2751,78 @@ const WsHomeWidgetsApplyEditsRpc = Rpc.make(WS_METHODS.homeWidgetsApplyEdits, {
   error: Schema.Union([HomeWidgetError, EnvironmentAuthorizationError]),
 });
 
+const LifeItemRpcError = Schema.Union([LifeItemError, EnvironmentAuthorizationError]);
+
+const WsLifeItemsSubscribeRpc = Rpc.make(WS_METHODS.lifeItemsSubscribe, {
+  payload: LifeItemListInput,
+  success: LifeItemListResult,
+  error: LifeItemRpcError,
+  stream: true,
+});
+
+const WsLifeItemsCreateRpc = Rpc.make(WS_METHODS.lifeItemsCreate, {
+  payload: LifeItemCreateInput,
+  success: LifeItem,
+  error: LifeItemRpcError,
+});
+
+const WsLifeItemsUpdateRpc = Rpc.make(WS_METHODS.lifeItemsUpdate, {
+  payload: LifeItemUpdateInput,
+  success: LifeItem,
+  error: LifeItemRpcError,
+});
+
+const WsLifeItemsActRpc = Rpc.make(WS_METHODS.lifeItemsAct, {
+  payload: LifeItemActInput,
+  success: LifeItem,
+  error: LifeItemRpcError,
+});
+
+const WsLifeItemsDeleteRpc = Rpc.make(WS_METHODS.lifeItemsDelete, {
+  payload: LifeItemDeleteInput,
+  success: LifeItemDeleteResult,
+  error: LifeItemRpcError,
+});
+
+const JournalRpcError = Schema.Union([JournalError, EnvironmentAuthorizationError]);
+
+const WsJournalSubscribeDayRpc = Rpc.make(WS_METHODS.journalSubscribeDay, {
+  payload: JournalDayInput,
+  success: JournalDayView,
+  error: JournalRpcError,
+  stream: true,
+});
+
+const WsJournalCreateRpc = Rpc.make(WS_METHODS.journalCreate, {
+  payload: JournalEntryCreateInput,
+  success: JournalEntry,
+  error: JournalRpcError,
+});
+
+const WsJournalUpdateRpc = Rpc.make(WS_METHODS.journalUpdate, {
+  payload: JournalEntryUpdateInput,
+  success: JournalEntry,
+  error: JournalRpcError,
+});
+
+const WsJournalDeleteRpc = Rpc.make(WS_METHODS.journalDelete, {
+  payload: JournalEntryDeleteInput,
+  success: JournalEntryDeleteResult,
+  error: JournalRpcError,
+});
+
+const WsJournalReorderRpc = Rpc.make(WS_METHODS.journalReorder, {
+  payload: JournalReorderInput,
+  success: JournalDayView,
+  error: JournalRpcError,
+});
+
+const WsJournalAdjustWaterRpc = Rpc.make(WS_METHODS.journalAdjustWater, {
+  payload: JournalWaterInput,
+  success: JournalDayView,
+  error: JournalRpcError,
+});
+
 const WsGuestShareCreateRpc = Rpc.make(WS_METHODS.guestShareCreate, {
   payload: GuestShareCreateInput,
   success: GuestShareCreateResult,
@@ -2880,6 +2986,17 @@ export const WsRpcGroup = RpcGroup.make(
   WsHomeWidgetsSubscribeRpc,
   WsHomeWidgetsDeleteRpc,
   WsHomeWidgetsApplyEditsRpc,
+  WsLifeItemsSubscribeRpc,
+  WsLifeItemsCreateRpc,
+  WsLifeItemsUpdateRpc,
+  WsLifeItemsActRpc,
+  WsLifeItemsDeleteRpc,
+  WsJournalSubscribeDayRpc,
+  WsJournalCreateRpc,
+  WsJournalUpdateRpc,
+  WsJournalDeleteRpc,
+  WsJournalReorderRpc,
+  WsJournalAdjustWaterRpc,
   WsScheduledTasksUpsertRpc,
   WsScheduledTasksSetEnabledRpc,
   WsScheduledTasksDeleteRpc,

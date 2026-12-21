@@ -90,6 +90,10 @@ import { ThemeToolkit } from "./toolkits/theme/tools.ts";
 import * as ThemeHandlers from "./toolkits/theme/handlers.ts";
 import { HomeWidgetToolkit } from "./toolkits/homeWidgets/tools.ts";
 import * as HomeWidgetHandlers from "./toolkits/homeWidgets/handlers.ts";
+import { LifeToolkit } from "./toolkits/life/tools.ts";
+import * as LifeHandlers from "./toolkits/life/handlers.ts";
+import { JournalToolkit } from "./toolkits/journal/tools.ts";
+import * as JournalHandlers from "./toolkits/journal/handlers.ts";
 import { ProjectToolkit } from "./toolkits/project/tools.ts";
 import * as ProjectHandlers from "./toolkits/project/handlers.ts";
 import { AttachmentToolkit } from "./toolkits/attachment/tools.ts";
@@ -1662,6 +1666,9 @@ const layerHomeWidgetToolkit = Layer.unwrap(
   ),
 );
 
+const layerLifeToolkit = servedToolkitRegistration(LifeToolkit, LifeHandlers.layer);
+const layerJournalToolkit = servedToolkitRegistration(JournalToolkit, JournalHandlers.layer);
+
 export const layerProjectRegistration = servedToolkitRegistration(
   ProjectToolkit,
   ProjectHandlers.layer,
@@ -1749,6 +1756,8 @@ export const layerTools = Layer.mergeAll(
   layerEnvironmentToolkit,
   layerThemeToolkit,
   layerHomeWidgetToolkit,
+  layerLifeToolkit,
+  layerJournalToolkit,
   layerPreviewControlsRegistration,
   layerWorktreeToolkitRegistration,
   layerPullRequestsToolkit,

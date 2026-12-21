@@ -69,6 +69,8 @@
         "src/provider/testFixtures/*.mjs",
         // graphqlgen reads its config.
         "graphql.config.ts",
+        // The Temporal worker bundles this file by path (workflowsPath).
+        "src/life/lifeItemWorkflow.ts",
       ],
       // The generated operations export every selection's class.
       "ignoreIssues": { "**/*.graphql.ts": ["exports", "types", "namespaceMembers"] },

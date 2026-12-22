@@ -9,11 +9,13 @@ import {
 import { restrictToParentElement, restrictToVerticalAxis } from "@dnd-kit/modifiers";
 import { SortableContext, arrayMove, verticalListSortingStrategy } from "@dnd-kit/sortable";
 import {
+  JOURNAL_KIND_LABELS,
   journalDayDate,
   journalEntryBullet,
   moveJournalEntryId,
   orderJournalEntries,
 } from "@t3tools/client-runtime/journal";
+import { journalCommandError } from "@t3tools/client-runtime/state/journal";
 import type {
   EnvironmentId,
   JournalDayView,
@@ -33,7 +35,6 @@ import { Button } from "../ui/button";
 import { DailyLogAddForm } from "./DailyLogAddForm";
 import { DailyLogEditDialog, DailyLogMoveDialog } from "./DailyLogDialogs";
 import { DailyLogEntryRow } from "./DailyLogEntryRow";
-import { JOURNAL_KIND_LABELS, journalCommandError } from "./journalCopy";
 
 interface PendingOrder {
   /** The view the order was made against; a newer view from the server replaces it. */

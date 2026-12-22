@@ -11,6 +11,7 @@
     "./journal": "./src/journal.ts",
     "./state/journal": "./src/state/journal.ts",
     "./navigation-entries": "./src/navigationEntries.ts",
+    "./list-reorder": "./src/listReorder.ts",
     "./search-query-history": "./src/searchQueryHistory.ts",
     "./pull-request-diff-fold": "./src/pullRequestDiffFold.ts",
     "./turn-fold-replies": "./src/turnFoldReplies.ts",

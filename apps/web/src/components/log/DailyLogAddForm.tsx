@@ -1,4 +1,9 @@
-import { journalEntryBullet } from "@t3tools/client-runtime/journal";
+import {
+  JOURNAL_KIND_LABELS,
+  JOURNAL_KINDS,
+  journalEntryBullet,
+} from "@t3tools/client-runtime/journal";
+import { journalCommandError } from "@t3tools/client-runtime/state/journal";
 import type { EnvironmentId, JournalEntryKind } from "@t3tools/contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { useState, type FormEvent } from "react";
@@ -8,7 +13,6 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
-import { JOURNAL_KIND_LABELS, JOURNAL_KINDS, journalCommandError } from "./journalCopy";
 
 export function DailyLogAddForm({
   environmentId,

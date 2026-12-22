@@ -1,6 +1,7 @@
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { journalEntryBullet } from "@t3tools/client-runtime/journal";
+import { journalCommandError } from "@t3tools/client-runtime/state/journal";
 import type { EnvironmentId, JournalEntry } from "@t3tools/contracts";
 import { T, useGT, useMessages } from "gt-react";
 import { GripVerticalIcon } from "lucide-react";
@@ -12,7 +13,6 @@ import { useAtomCommand } from "../../state/use-atom-command";
 import { Button } from "../ui/button";
 import { SharedTooltipTrigger } from "../ui/shared-tooltip";
 import { Textarea } from "../ui/textarea";
-import { journalCommandError } from "./journalCopy";
 
 export function DailyLogEntryRow({
   environmentId,

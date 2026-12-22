@@ -436,6 +436,7 @@ class T3WorkspaceNavigationView(
     "pullRequests" -> "Pulls"
     "issues" -> "Issues"
     "workflows" -> "Workflows"
+    "dailyLog" -> "Daily Log"
     "usage" -> "Usage"
     else -> "Settings"
   }
@@ -450,6 +451,7 @@ class T3WorkspaceNavigationView(
       "pullRequests" -> R.drawable.t3_pull_requests
       "issues" -> R.drawable.t3_issues
       "workflows" -> R.drawable.t3_workflows
+      "dailyLog" -> R.drawable.t3_daily_log
       "usage" -> R.drawable.t3_usage
       else -> R.drawable.t3_settings
     }

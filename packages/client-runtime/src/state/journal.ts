@@ -1,12 +1,25 @@
 import { WS_METHODS } from "@t3tools/contracts";
 import { Atom } from "effect/reactivity";
+import type { M } from "gt-i18n";
 
 import type { EnvironmentRegistry } from "../connection/registry.ts";
 import {
+  type AtomCommandResult,
+  atomCommandFailureMessage,
   createAtomCommandScheduler,
   createEnvironmentRpcCommand,
   createEnvironmentRpcSubscriptionAtomFamily,
+  isAtomCommandInterrupted,
 } from "./runtime.ts";
+
+/** What to tell the user when a journal command failed, or null when it did not. */
+export function journalCommandError(
+  result: AtomCommandResult<unknown, unknown>,
+  resolve: M,
+): string | null {
+  if (result._tag === "Success" || isAtomCommandInterrupted(result)) return null;
+  return atomCommandFailureMessage(result, resolve);
+}
 
 export function createJournalEnvironmentAtoms<R, E>(
   runtime: Atom.AtomRuntime<EnvironmentRegistry | R, E>,

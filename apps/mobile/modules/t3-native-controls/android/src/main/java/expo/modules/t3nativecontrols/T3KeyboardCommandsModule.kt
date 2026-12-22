@@ -43,6 +43,12 @@ class T3KeyboardCommandsView(
         "copyThreadReference"
       event.keyCode == KeyEvent.KEYCODE_H && event.isShiftPressed && !event.isAltPressed ->
         "cycleHost"
+      event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT && event.isAltPressed && !event.isShiftPressed ->
+        "previousDay"
+      event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && event.isAltPressed && !event.isShiftPressed ->
+        "nextDay"
+      event.keyCode == KeyEvent.KEYCODE_T && !event.isShiftPressed && !event.isAltPressed ->
+        "today"
       else -> null
     }
   }

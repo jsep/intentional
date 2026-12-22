@@ -2,6 +2,7 @@ import {
   journalDayAtMinute,
   journalDayDate,
   journalDayOf,
+  journalEnvironmentId,
   shiftJournalDay,
 } from "@t3tools/client-runtime/journal";
 import { useNavigate, useSearch } from "@tanstack/react-router";
@@ -38,10 +39,7 @@ export function DailyLogPage() {
   const primaryEnvironmentId = usePrimaryEnvironmentId();
   const connectedIds = useConnectedEnvironmentIds();
   // The log lives on the primary server; another connected one stands in while it is away.
-  const environmentId =
-    primaryEnvironmentId !== null && connectedIds.includes(primaryEnvironmentId)
-      ? primaryEnvironmentId
-      : (connectedIds[0] ?? null);
+  const environmentId = journalEnvironmentId(primaryEnvironmentId, connectedIds);
   const goTo = (next: string) =>
     void navigate({ to: "/log", search: next === today ? {} : { day: next }, replace: true });
   const date = journalDayDate(day);

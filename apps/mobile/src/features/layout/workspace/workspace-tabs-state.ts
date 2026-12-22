@@ -19,7 +19,19 @@ export type WorkspaceSearchMode = "resting" | "active" | "expanded";
 
 /** Settings, Chats, pull requests and issues pair a list with a detail column; the others are one page. */
 export function workspaceUsesColumns(tab: WorkspaceTab, settingsOpen = false) {
-  return settingsOpen || (tab !== "usage" && tab !== "workflows");
+  return settingsOpen || !isWorkspacePageTab(tab);
+}
+
+/** The one-page tabs, which have no list of their own. */
+export function isWorkspacePageTab(
+  tab: WorkspaceTab | "settings",
+): tab is Extract<WorkspaceTab, "usage" | "workflows" | "dailyLog"> {
+  return tab === "usage" || tab === "workflows" || tab === "dailyLog";
+}
+
+/** One-page tabs that draw their own header, so a header-only slot still renders them. */
+export function workspaceTabDrawsOwnHeader(tab: WorkspaceTab) {
+  return tab === "usage" || tab === "dailyLog";
 }
 
 export interface WorkspaceTabState {
@@ -64,6 +76,7 @@ export function initialWorkspaceTabsState(
       pullRequests: emptyTab(),
       issues: emptyTab(),
       workflows: emptyTab(),
+      dailyLog: emptyTab(),
       usage: emptyTab(),
       settings: emptyTab(),
     },
@@ -91,7 +104,7 @@ export function workspaceTabsReducer(
           selectionRevision: state.selectionRevision + 1,
         };
   const tab = action.tab ?? state.selectedTab;
-  if (tab === "usage" || tab === "workflows") return state;
+  if (isWorkspacePageTab(tab)) return state;
   const current = state.tabs[tab];
   let next: WorkspaceTabState;
   switch (action.type) {

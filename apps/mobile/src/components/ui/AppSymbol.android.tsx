@@ -12,7 +12,10 @@ import IconUserFilled from "@tabler/icons-react-native/IconUserFilled";
 import IconAlertTriangle from "@tabler/icons-react-native/IconAlertTriangle";
 import IconApps from "@tabler/icons-react-native/IconApps";
 import IconArchive from "@tabler/icons-react-native/IconArchive";
+import IconCalendar from "@tabler/icons-react-native/IconCalendar";
 import IconCalendarClock from "@tabler/icons-react-native/IconCalendarClock";
+import IconDroplet from "@tabler/icons-react-native/IconDroplet";
+import IconNotebook from "@tabler/icons-react-native/IconNotebook";
 import IconArrowBackUp from "@tabler/icons-react-native/IconArrowBackUp";
 import IconArrowDown from "@tabler/icons-react-native/IconArrowDown";
 import IconArrowForwardUp from "@tabler/icons-react-native/IconArrowForwardUp";
@@ -209,7 +212,10 @@ const ANDROID_ICON_BY_SF_SYMBOL = {
   "circle.dashed": IconCircleDashed,
   "circle.inset.filled": IconCircleDot,
   "circle.dashed.inset.filled": IconCircleDot,
+  calendar: IconCalendar,
   "calendar.badge.clock": IconCalendarClock,
+  "book.closed": IconNotebook,
+  drop: IconDroplet,
   alarm: IconAlarm,
   "alarm.fill": IconAlarmFilled,
   clock: IconClock,

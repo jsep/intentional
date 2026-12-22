@@ -6,6 +6,7 @@ import {
   journalDayAtMinute,
   journalDayOf,
   journalEntryBullet,
+  journalEnvironmentId,
   moveJournalEntryId,
   orderJournalEntries,
   shiftJournalDay,
@@ -49,5 +50,13 @@ describe("journal entries", () => {
       "a",
       "new",
     ]);
+  });
+});
+
+describe("journal environment", () => {
+  it("follows the preferred environment only while it is connected", () => {
+    expect(journalEnvironmentId("b", ["a", "b"])).toBe("b");
+    expect(journalEnvironmentId("c", ["a", "b"])).toBe("a");
+    expect(journalEnvironmentId(null, [])).toBeNull();
   });
 });

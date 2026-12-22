@@ -1,4 +1,13 @@
-import { journalDayDate, journalDayOf, shiftJournalDay } from "@t3tools/client-runtime/journal";
+import {
+  JOURNAL_KIND_LABELS,
+  JOURNAL_KINDS,
+  JOURNAL_STATUS_LABELS,
+  JOURNAL_STATUSES,
+  journalDayDate,
+  journalDayOf,
+  shiftJournalDay,
+} from "@t3tools/client-runtime/journal";
+import { journalCommandError } from "@t3tools/client-runtime/state/journal";
 import type {
   EnvironmentId,
   JournalEntry,
@@ -29,13 +38,6 @@ import { Label } from "../ui/label";
 import { Select, SelectItem, SelectPopup, SelectTrigger, SelectValue } from "../ui/select";
 import { Textarea } from "../ui/textarea";
 import { toastManager } from "../ui/toast";
-import {
-  JOURNAL_KIND_LABELS,
-  JOURNAL_KINDS,
-  JOURNAL_STATUS_LABELS,
-  JOURNAL_STATUSES,
-  journalCommandError,
-} from "./journalCopy";
 
 function Field({
   label,

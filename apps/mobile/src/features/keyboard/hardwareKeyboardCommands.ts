@@ -18,7 +18,10 @@ export type HardwareKeyboardCommand =
   | "review"
   | "copyThreadReference"
   | "toggleSidebar"
-  | "cycleHost";
+  | "cycleHost"
+  | "previousDay"
+  | "nextDay"
+  | "today";
 
 type CommandHandler = (command: HardwareKeyboardCommand) => boolean | void;
 

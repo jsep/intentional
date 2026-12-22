@@ -108,6 +108,7 @@ const ACTION_ICONS: Record<string, AppSymbolName> = {
   toggleBoringSidebar: "folder",
   environments: "desktopcomputer",
   usage: "chart.bar.xaxis",
+  dailyLog: "book.closed",
   archive: "archivebox",
   files: "doc.text",
   agents: "person.2",
@@ -355,6 +356,13 @@ export function CommandPalette(props: {
         title: gt`Open settings`,
         searchTerms: ["preferences", "configuration"],
         run: () => selectTab("settings"),
+      },
+      {
+        key: "dailyLog",
+        kind: "action",
+        title: gt({ context: "command, opens the daily log" })`Daily Log`,
+        searchTerms: ["journal", "bullet", "tasks", "water", "today"],
+        run: () => selectTab("dailyLog"),
       },
       {
         key: "appearance",

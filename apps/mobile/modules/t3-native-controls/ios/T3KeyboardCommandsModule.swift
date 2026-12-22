@@ -57,6 +57,9 @@ public final class T3KeyboardCommandsView: ExpoView {
       ),
       enabledCommand("toggleSidebar", input: "\\", modifiers: .command, action: #selector(handleToggleSidebar), title: "Toggle Sidebar"),
       enabledCommand("cycleHost", input: "h", modifiers: [.command, .shift], action: #selector(cycleHost), title: "Next Machine"),
+      enabledCommand("previousDay", input: UIKeyCommand.inputLeftArrow, modifiers: [.command, .alternate], action: #selector(previousDay), title: "Previous Day"),
+      enabledCommand("nextDay", input: UIKeyCommand.inputRightArrow, modifiers: [.command, .alternate], action: #selector(nextDay), title: "Next Day"),
+      enabledCommand("today", input: "t", modifiers: .command, action: #selector(goToToday), title: "Today"),
     ].compactMap { $0 }
     if isPad {
       commands += (1...9).compactMap { index in
@@ -158,6 +161,9 @@ public final class T3KeyboardCommandsView: ExpoView {
   @objc private func copyThreadReference() { emit("copyThreadReference") }
   @objc private func handleToggleSidebar() { emit("toggleSidebar") }
   @objc private func cycleHost() { emit("cycleHost") }
+  @objc private func previousDay() { emit("previousDay") }
+  @objc private func nextDay() { emit("nextDay") }
+  @objc private func goToToday() { emit("today") }
 
   private func emit(_ command: String) {
     onCommand(["command": command])

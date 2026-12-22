@@ -1,5 +1,29 @@
 // oxlint-disable effecttsgo/global-date -- journal days are local calendar days, which only Date reads.
-import type { JournalEntry } from "@t3tools/contracts";
+import type { JournalEntry, JournalEntryKind, JournalEntryStatus } from "@t3tools/contracts";
+import { msg } from "gt-i18n";
+
+export const JOURNAL_KINDS = [
+  "task",
+  "event",
+  "note",
+] as const satisfies readonly JournalEntryKind[];
+export const JOURNAL_STATUSES = [
+  "open",
+  "done",
+  "canceled",
+] as const satisfies readonly JournalEntryStatus[];
+
+export const JOURNAL_KIND_LABELS = {
+  task: msg({ context: "daily log entry kind" })`Task`,
+  event: msg({ context: "daily log entry kind" })`Event`,
+  note: msg({ context: "daily log entry kind" })`Note`,
+};
+
+export const JOURNAL_STATUS_LABELS = {
+  open: msg({ context: "daily log entry status" })`Open`,
+  done: msg({ context: "daily log entry status" })`Done`,
+  canceled: msg({ context: "daily log entry status" })`Canceled`,
+};
 
 const JOURNAL_DAY_PATTERN = /^(\d{4})-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
 
@@ -66,4 +90,12 @@ export function orderJournalEntries<Entry extends { readonly id: Id }, Id>(
   });
   const named = new Set(ids);
   return [...ordered, ...entries.filter((entry) => !named.has(entry.id))];
+}
+
+/** The environment whose log to show: `preferred` while connected, else the first connected one. */
+export function journalEnvironmentId<Id>(
+  preferred: Id | null,
+  connected: readonly Id[],
+): Id | null {
+  return preferred !== null && connected.includes(preferred) ? preferred : (connected[0] ?? null);
 }

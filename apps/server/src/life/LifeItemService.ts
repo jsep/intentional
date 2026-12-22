@@ -12,14 +12,14 @@ import {
   type LifeItemUpdateInput,
 } from "@t3tools/contracts";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
-import { Client, Connection, WorkflowNotFoundError } from "@temporalio/client";
-import { DefaultLogger, NativeConnection, Runtime, Worker } from "@temporalio/worker";
+import type { Client } from "@temporalio/client";
 import * as Cause from "effect/Cause";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";
 import * as SecureRandom from "effect/crypto/SecureRandom";
 import * as DateTime from "effect/DateTime";
 import * as Effect from "effect/Effect";
+import * as FileSystem from "effect/FileSystem";
 import * as Layer from "effect/Layer";
 import * as Option from "effect/Option";
 import * as PubSub from "effect/PubSub";
@@ -36,6 +36,7 @@ import {
   type LifeItemActivities,
   type LifeItemWorkflowInput,
 } from "./lifeItemWorkflow.ts";
+import { LIFE_WORKFLOW_BUNDLE_FILE } from "./lifeWorkflowBundle.ts";
 
 /** Stops a looping agent from filling the table. */
 const MAX_LIFE_ITEMS = 5_000;
@@ -159,6 +160,11 @@ const engineError = (cause: unknown) =>
 
 const make = Effect.gen(function* () {
   const sql = yield* SqlClient.SqlClient;
+  const fs = yield* FileSystem.FileSystem;
+  const bundlePath = `${import.meta.dirname}/${LIFE_WORKFLOW_BUNDLE_FILE}`;
+  const prebuiltBundle = (yield* fs.exists(bundlePath).pipe(Effect.orElseSucceed(() => false)))
+    ? bundlePath
+    : undefined;
   const random = yield* SecureRandom.SecureRandom;
   const context = yield* Effect.context<never>();
   const runPromise = Effect.runPromiseWith(context);
@@ -259,7 +265,7 @@ const make = Effect.gen(function* () {
               .getHandle(workflowId)
               .signal(LIFE_ITEM_STOP_SIGNAL)
               .catch((error: unknown) => {
-                if (!(error instanceof WorkflowNotFoundError)) throw error;
+                if (!isWorkflowNotFound(error)) throw error;
               });
             return;
           }
@@ -424,6 +430,7 @@ const make = Effect.gen(function* () {
 
   const runEngine = Effect.scoped(
     Effect.gen(function* () {
+      const { Client, Connection, NativeConnection, Worker } = yield* loadTemporal;
       const connection = yield* Effect.acquireRelease(
         Effect.tryPromise({
           try: () => Connection.connect({ address, connectTimeout: "5 seconds" }),
@@ -441,8 +448,10 @@ const make = Effect.gen(function* () {
             connection: nativeConnection,
             namespace,
             taskQueue,
-            // Bundled from source at startup; packaged builds need a prebuilt workflowBundle.
-            workflowsPath: `${import.meta.dirname}/lifeItemWorkflow.ts`,
+            // Packaged servers ship a bundle prebuilt at build time; dev bundles the source.
+            ...(prebuiltBundle
+              ? { workflowBundle: { codePath: prebuiltBundle } }
+              : { workflowsPath: `${import.meta.dirname}/lifeItemWorkflow.ts` }),
             activities,
           }),
         catch: engineError,
@@ -487,15 +496,33 @@ const make = Effect.gen(function* () {
   return LifeItemService.of({ list, subscribeList, create, update, act, delete: remove });
 });
 
-let runtimeInstalled = false;
-/** Temporal's default logger prints every worker poll; keep the server log for warnings. */
-const installTemporalRuntime = Effect.sync(() => {
-  if (runtimeInstalled) return;
-  runtimeInstalled = true;
-  Runtime.install({ logger: new DefaultLogger("WARN") });
+const isWorkflowNotFound = (error: unknown) =>
+  typeof error === "object" &&
+  error !== null &&
+  "name" in error &&
+  error.name === "WorkflowNotFoundError";
+
+/**
+ * Temporal's SDK loads on first use, from disk: its worker carries a native bridge the server
+ * bundle cannot inline. A server built without it keeps saving items and reports the engine
+ * unavailable.
+ */
+let temporalModules:
+  | Promise<typeof import("@temporalio/client") & typeof import("@temporalio/worker")>
+  | undefined;
+const loadTemporal = Effect.tryPromise({
+  try: () => {
+    temporalModules ??= Promise.all([
+      import("@temporalio/client"),
+      import("@temporalio/worker"),
+    ]).then(([client, worker]) => {
+      // Temporal's default logger prints every worker poll; keep the server log for warnings.
+      worker.Runtime.install({ logger: new worker.DefaultLogger("WARN") });
+      return { ...client, ...worker };
+    });
+    return temporalModules;
+  },
+  catch: engineError,
 });
 
-export const layer = Layer.effect(
-  LifeItemService,
-  installTemporalRuntime.pipe(Effect.andThen(make)),
-);
+export const layer = Layer.effect(LifeItemService, make);

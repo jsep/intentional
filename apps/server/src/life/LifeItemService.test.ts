@@ -1,5 +1,6 @@
 import { assert, it } from "@effect/vitest";
 import * as NodeCrypto from "@effect/platform-node/NodeCrypto";
+import * as NodeServices from "@effect/platform-node/NodeServices";
 import * as ConfigProvider from "effect/ConfigProvider";
 import * as Effect from "effect/Effect";
 import * as Exit from "effect/Exit";
@@ -10,7 +11,9 @@ import * as LifeItems from "./LifeItemService.ts";
 
 // Nothing listens on port 1, so the engine stays unavailable and items only touch SQLite.
 const layer = LifeItems.layer.pipe(
-  Layer.provideMerge(Layer.merge(Sqlite.layerMemory, NodeCrypto.layerSecureRandom)),
+  Layer.provideMerge(
+    Layer.mergeAll(Sqlite.layerMemory, NodeCrypto.layerSecureRandom, NodeServices.layer),
+  ),
   Layer.provide(
     ConfigProvider.layer(ConfigProvider.fromUnknown({ T3CODE_TEMPORAL_ADDRESS: "127.0.0.1:1" })),
   ),

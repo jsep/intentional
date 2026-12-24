@@ -1,4 +1,5 @@
-import { OrchestratorMcpFailure, type JournalError } from "@t3tools/contracts";
+import { OrchestratorMcpFailure } from "@t3tools/contracts/orchestratorMcp";
+import { type JournalError } from "@t3tools/contracts/journal";
 import * as Effect from "effect/Effect";
 import * as Journal from "../../../journal/JournalService.ts";
 import * as McpToolAccess from "../../McpToolAccess.ts";

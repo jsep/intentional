@@ -1,6 +1,6 @@
 import * as NodeSqlite from "node:sqlite";
 
-import { JournalEntryKind, JournalEntryStatus, JournalError } from "@t3tools/contracts";
+import { JournalEntryKind, JournalEntryStatus, JournalError } from "@t3tools/contracts/journal";
 import * as Effect from "effect/Effect";
 import * as Schema from "effect/Schema";
 

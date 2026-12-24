@@ -4,14 +4,14 @@ import {
   type JournalEntry,
   type JournalEntryCreateInput,
   type JournalEntryDeleteResult,
-  JournalEntryId,
   JournalEntryKind,
   JournalEntryStatus,
   type JournalEntryUpdateInput,
   JournalError,
   type JournalReorderInput,
   type JournalWaterInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/journal";
+import { JournalEntryId } from "@t3tools/contracts/baseSchemas";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import * as Config from "effect/Config";
 import * as Context from "effect/Context";

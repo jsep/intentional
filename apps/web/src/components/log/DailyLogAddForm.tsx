@@ -4,7 +4,8 @@ import {
   journalEntryBullet,
 } from "@t3tools/client-runtime/journal";
 import { journalCommandError } from "@t3tools/client-runtime/state/journal";
-import type { EnvironmentId, JournalEntryKind } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { JournalEntryKind } from "@t3tools/contracts/journal";
 import { T, useGT, useMessages } from "gt-react";
 import { useState, type FormEvent } from "react";
 

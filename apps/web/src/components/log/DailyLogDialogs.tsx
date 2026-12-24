@@ -8,12 +8,12 @@ import {
   shiftJournalDay,
 } from "@t3tools/client-runtime/journal";
 import { journalCommandError } from "@t3tools/client-runtime/state/journal";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   JournalEntry,
   JournalEntryKind,
   JournalEntryStatus,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/journal";
 import { T, useGT, useMessages } from "gt-react";
 import { useId, useState, type FormEvent, type ReactNode } from "react";
 

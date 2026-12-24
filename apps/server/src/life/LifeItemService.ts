@@ -5,12 +5,12 @@ import {
   type LifeItemCreateInput,
   type LifeItemDeleteResult,
   LifeItemError,
-  LifeItemId,
   type LifeItemListResult,
   LifeItemRepeat,
   LifeItemStatus,
   type LifeItemUpdateInput,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/lifeItem";
+import { LifeItemId } from "@t3tools/contracts/baseSchemas";
 import * as NodeSqliteClient from "@t3tools/shared/nodeSqliteClient";
 import type { Client } from "@temporalio/client";
 import * as Cause from "effect/Cause";

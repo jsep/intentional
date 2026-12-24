@@ -7,12 +7,12 @@ import {
   shiftJournalDay,
 } from "@t3tools/client-runtime/journal";
 import { journalCommandError } from "@t3tools/client-runtime/state/journal";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
 import type {
-  EnvironmentId,
   JournalEntry,
   JournalEntryKind,
   JournalEntryStatus,
-} from "@t3tools/contracts";
+} from "@t3tools/contracts/journal";
 import { useGT, useMessages } from "gt-react-native";
 import { useState, type ReactNode } from "react";
 import { Keyboard, ScrollView, View } from "react-native";
@@ -98,22 +98,25 @@ export function DailyLogEditSheet(props: {
       dismissDisabled={busy}
       confirm={{ label: gt`Save`, loading: busy, onPress: () => void save() }}
       onClose={props.onClose}
-      page={
+      pages={
         moving
-          ? {
-              title: gt`Move task`,
-              onBack: () => setMoving(false),
-              children: (
-                <MoveTaskPage
-                  environmentId={environmentId}
-                  entry={entry}
-                  onMoved={(day) => {
-                    props.onMoved(day);
-                    props.onClose();
-                  }}
-                />
-              ),
-            }
+          ? [
+              {
+                key: "move",
+                title: gt`Move task`,
+                onBack: () => setMoving(false),
+                children: (
+                  <MoveTaskPage
+                    environmentId={environmentId}
+                    entry={entry}
+                    onMoved={(day) => {
+                      props.onMoved(day);
+                      props.onClose();
+                    }}
+                  />
+                ),
+              },
+            ]
           : undefined
       }
     >

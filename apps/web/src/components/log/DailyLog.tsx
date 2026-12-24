@@ -16,12 +16,9 @@ import {
   orderJournalEntries,
 } from "@t3tools/client-runtime/journal";
 import { journalCommandError } from "@t3tools/client-runtime/state/journal";
-import type {
-  EnvironmentId,
-  JournalDayView,
-  JournalEntry,
-  JournalEntryId,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { JournalDayView, JournalEntry } from "@t3tools/contracts/journal";
+import type { JournalEntryId } from "@t3tools/contracts/baseSchemas";
 import { msg, T, useGT, useMessages } from "gt-react";
 import { MinusIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";

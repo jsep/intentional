@@ -8,13 +8,9 @@ import {
 } from "@t3tools/client-runtime/journal";
 import { dragDropIndex, dragRowShift, moveListItem } from "@t3tools/client-runtime/list-reorder";
 import { journalCommandError } from "@t3tools/client-runtime/state/journal";
-import type {
-  EnvironmentId,
-  JournalDayView,
-  JournalEntry,
-  JournalEntryId,
-  JournalEntryKind,
-} from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { JournalDayView, JournalEntry, JournalEntryKind } from "@t3tools/contracts/journal";
+import type { JournalEntryId } from "@t3tools/contracts/baseSchemas";
 import { msg, useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { View } from "react-native";

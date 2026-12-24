@@ -1,6 +1,7 @@
 import { journalEntryBullet } from "@t3tools/client-runtime/journal";
 import { journalCommandError } from "@t3tools/client-runtime/state/journal";
-import type { EnvironmentId, JournalEntry } from "@t3tools/contracts";
+import type { EnvironmentId } from "@t3tools/contracts/baseSchemas";
+import type { JournalEntry } from "@t3tools/contracts/journal";
 import { useGT, useMessages } from "gt-react-native";
 import { useState } from "react";
 import { Pressable, View } from "react-native";

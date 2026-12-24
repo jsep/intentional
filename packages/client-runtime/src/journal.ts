@@ -1,5 +1,9 @@
 // oxlint-disable effecttsgo/global-date -- journal days are local calendar days, which only Date reads.
-import type { JournalEntry, JournalEntryKind, JournalEntryStatus } from "@t3tools/contracts";
+import type {
+  JournalEntry,
+  JournalEntryKind,
+  JournalEntryStatus,
+} from "@t3tools/contracts/journal";
 import { msg } from "gt-i18n";
 
 export const JOURNAL_KINDS = [

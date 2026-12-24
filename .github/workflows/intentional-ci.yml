@@ -1,0 +1,46 @@
+# Intentional fork CI. Upstream's ci.yml only runs for main and pull requests on
+# Blacksmith runners, so it never covers the fork's `intentional` branch. This
+# runs the same changed-files check the daily upstream sync gates on, against
+# the merge-base with upstream main, on GitHub-hosted runners.
+name: Intentional CI
+
+on:
+  push:
+    branches:
+      - intentional
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intentional-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: Check changed files
+    if: github.repository == 'jsep/intentional'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          fetch-depth: 0
+          filter: blob:none
+
+      # check:changed compares against <remote>/main for every remote.
+      - name: Fetch upstream main
+        run: |
+          git remote add upstream https://github.com/pingdotgg/t3code.git
+          git fetch --filter=blob:none --no-tags upstream main
+
+      - name: Setup Vite+
+        uses: ./.github/actions/setup-ci-deps
+
+      - name: Ensure Electron runtime is installed
+        run: vp run --filter @t3tools/desktop ensure:electron
+
+      - name: Check changed files
+        run: vp run check:changed

@@ -62,6 +62,7 @@ public final class T3KeyboardCommandsView: ExpoView {
       enabledCommand("previousDay", input: UIKeyCommand.inputLeftArrow, modifiers: [.command, .alternate], action: #selector(previousDay), title: "Previous Day"),
       enabledCommand("nextDay", input: UIKeyCommand.inputRightArrow, modifiers: [.command, .alternate], action: #selector(nextDay), title: "Next Day"),
       enabledCommand("today", input: "t", modifiers: .command, action: #selector(goToToday), title: "Today"),
+      enabledCommand("arrangeThreads", input: "o", modifiers: [.command, .alternate], action: #selector(arrangeThreads), title: "Arrange Threads"),
     ].compactMap { $0 }
     if isPad {
       commands += (1...9).compactMap { index in
@@ -171,6 +172,7 @@ public final class T3KeyboardCommandsView: ExpoView {
   @objc private func previousDay() { emit("previousDay") }
   @objc private func nextDay() { emit("nextDay") }
   @objc private func goToToday() { emit("today") }
+  @objc private func arrangeThreads() { emit("arrangeThreads") }
 
   private func jumpModifierChanged(_ held: Bool) {
     if held, !enabledCommands.contains("thread.jump.1") { return }

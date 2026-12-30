@@ -81,23 +81,37 @@ class T3KeyboardCommandsView(
     if (event.action != KeyEvent.ACTION_DOWN || event.repeatCount != 0 || !event.isCtrlPressed) {
       return null
     }
+    val shift = event.isShiftPressed
+    val alt = event.isAltPressed
     return when {
-      event.keyCode == KeyEvent.KEYCODE_C && event.isShiftPressed && !event.isAltPressed ->
-        "copyThreadReference"
-      event.keyCode == KeyEvent.KEYCODE_H && event.isShiftPressed && !event.isAltPressed ->
-        "cycleHost"
-      event.keyCode == KeyEvent.KEYCODE_DPAD_LEFT && event.isAltPressed && !event.isShiftPressed ->
-        "previousDay"
-      event.keyCode == KeyEvent.KEYCODE_DPAD_RIGHT && event.isAltPressed && !event.isShiftPressed ->
-        "nextDay"
-      event.keyCode == KeyEvent.KEYCODE_T && !event.isShiftPressed && !event.isAltPressed ->
-        "today"
-      event.keyCode in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 &&
-        !event.isShiftPressed && !event.isAltPressed ->
-        "thread.jump.${event.keyCode - KeyEvent.KEYCODE_1 + 1}"
+      shift && !alt -> shiftCommandFor(event.keyCode)
+      alt && !shift -> altCommandFor(event.keyCode)
+      !shift && !alt -> plainCommandFor(event.keyCode)
       else -> null
     }
   }
+
+  private fun shiftCommandFor(keyCode: Int): String? =
+    when (keyCode) {
+      KeyEvent.KEYCODE_C -> "copyThreadReference"
+      KeyEvent.KEYCODE_H -> "cycleHost"
+      else -> null
+    }
+
+  private fun altCommandFor(keyCode: Int): String? =
+    when (keyCode) {
+      KeyEvent.KEYCODE_O -> "arrangeThreads"
+      KeyEvent.KEYCODE_DPAD_LEFT -> "previousDay"
+      KeyEvent.KEYCODE_DPAD_RIGHT -> "nextDay"
+      else -> null
+    }
+
+  private fun plainCommandFor(keyCode: Int): String? =
+    when (keyCode) {
+      KeyEvent.KEYCODE_T -> "today"
+      in KeyEvent.KEYCODE_1..KeyEvent.KEYCODE_9 -> "thread.jump.${keyCode - KeyEvent.KEYCODE_1 + 1}"
+      else -> null
+    }
 }
 
 /**
